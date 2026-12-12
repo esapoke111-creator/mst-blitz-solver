@@ -11,19 +11,21 @@ size = [1] * n
 total = 0
 taken = 0
 need = n - 1
+par = parent
+siz = size
 
 for w, u, v in edges:
-    while parent[u] != u:
-        parent[u] = parent[parent[u]]
-        u = parent[u]
-    while parent[v] != v:
-        parent[v] = parent[parent[v]]
-        v = parent[v]
+    while par[u] != u:
+        par[u] = par[par[u]]
+        u = par[u]
+    while par[v] != v:
+        par[v] = par[par[v]]
+        v = par[v]
     if u != v:
-        if size[u] < size[v]:
+        if siz[u] < siz[v]:
             u, v = v, u
-        parent[v] = u
-        size[u] += size[v]
+        par[v] = u
+        siz[u] += siz[v]
         total += w
         taken += 1
         if taken == need:
